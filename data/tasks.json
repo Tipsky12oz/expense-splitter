@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Изучить API",
+    "done": false
+  },
+  {
+    "title": "Выучить Python",
+    "done": false
+  },
+  {
+    "title": "Разобраться с JSON",
+    "done": true
+  }
+]
