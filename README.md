@@ -1,52 +1,61 @@
-What the program does: calculates how much each person should pay
+# Python Learning Lab | Product Manager Building Technical Skills
 
-Inputs: bill amount, tip percentage, number of people
+A hands-on collection of Python exercises and small applications built while developing technical fluency as a **Product Manager**.
 
-Output: amount each person should pay
+I am learning to turn product ideas into working prototypes, understand implementation trade-offs, and collaborate more effectively with engineering teams. This repository documents the process: writing code, testing real scenarios, fixing mistakes, and improving structure over time.
 
-## Features
+> **Status:** Learning portfolio. These are educational projects, not production-ready products.
 
-- Calculate total bill including tips
-- Split bill equally between people
-- Validate bill, tip and number of people
+## Projects
 
-## Setup
+### 1. Task Tracker v1 — CLI + JSON persistence
 
-Requirements:
-- Git
-- uv
+**[Source code](a2_10_Build_Task_Tracker_v1.py)** · [Project notes](TASK_TRACKER_README.md)
 
-Install uv:
-https://docs.astral.sh/uv/getting-started/installation/
+A small command-line task manager that lets users:
+- View, add, complete, and delete tasks.
+- Save tasks to `data/tracker_tasks.json` and restore them after restarting.
+- Handle invalid menu inputs, out-of-range task numbers, and missing or malformed JSON files.
 
-Clone the repository:
+**Concepts:** functions, loops, lists of dictionaries, file I/O, JSON, exception handling.
 
-```powershell
-git clone https://github.com/Tipsky12oz/expense-splitter.git
-cd expense-splitter
-```
+### 2. Expense Splitter — CLI calculator
+
+**[Source code](expense_splitter_v2.py)**
+
+Splits a bill between people, including an optional tip percentage. It calculates the total and per-person share and checks for negative values and invalid participant counts.
+
+**Concepts:** functions, numeric input, conditionals, input validation, formatted output.
+
+### 3. Python foundations — practice exercises
+
+The other Python files capture focused exercises on collections, nested data, comprehensions, modules/imports, file operations, and debugging.
 
 ## How to run
-Run the application:
 
-```powershell
-uv run python expense_splitter_v2.py
+**Requirements:** Python **3.14+**. The project has no third-party runtime dependencies.
+
+```bash
+git clone https://github.com/Tipsky12oz/expense-splitter.git
+cd expense-splitter
+
+# Task Tracker
+python a2_10_Build_Task_Tracker_v1.py
+
+# Expense Splitter
+python expense_splitter_v2.py
 ```
 
-## Example
+Run commands from the repository root so relative paths to `data/` resolve correctly.
 
-Программа помогает посчитать счет с учетом процента чаевых и равномерно разделить этот счет на участников.
-Пример ввода:
-```Amount in bill: 99.99
-tip percent: 12.5
-Amount people: 3
-Bill: €99.99, Tip: 12.50%, People: 3
-Total: €112.49, Per person: €37.50
-```
+## Learning roadmap
 
-## Limitations
+- **Completed:** Python fundamentals, structured data, CLI workflows, JSON storage, and basic error handling.
+- **Currently improving:** clearer function boundaries, naming, type hints, and automated tests.
+- **Future direction:** practical automation, backend/API integrations, and AI-powered prototypes.
 
-- Программа принимает только числовые значения.
-- Дробные числа необходимо вводить через точку, например 99.99.
-- При вводе текста вместо числа программа завершится с ValueError.
-- Обработка некорректного текстового ввода будет добавлена в будущих версиях.
+## Why this repository exists
+
+My professional focus is **product management, CRM, and data-informed product decisions**. I study programming to become more technically independent: prototype ideas myself, ask better engineering questions, and make better-informed product decisions.
+
+You can follow the progress through the repository's commit history.
