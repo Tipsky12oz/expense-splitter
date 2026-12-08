@@ -1,50 +1,15 @@
 import json
 
-# tasks = [
-#     {"title": "Проснуться", "done": False},
-#     {"title": "Умыться", "done": False},
-#     {"title": "Выпить кофа", "done": True}
-# ]
-
-# new_task = input("Какую задачу добавить? ").strip()
-# if new_task:
-#     tasks.append({"title": new_task, "done": False})
-# else:
-#     print("Нужна задача!")
-# for number, task in enumerate(tasks, start=1) :
-#     if task["done"] == False:
-#         print(number, task["title"],"— Не выполнено" )
-#     else:
-#         print(number, task["title"],"— Выполнено" )
-
-# number_done = int(input("Что вы уже сделали? "))
-# index = number_done - 1
-# tasks[index]["done"] = True
-# for number, task in enumerate(tasks, start=1) :
-#     if task["done"] == False:
-#         print(number, task["title"],"— Не выполнено" )
-#     else:
-#         print(number, task["title"],"— Выполнено" )
-
-
-# number_delete = int(input("Что вы хотите удалить? "))
-# index_delete = number_delete - 1
-# tasks.pop(index_delete)
-# for number, task in enumerate(tasks, start=1) :
-#     if task["done"] == False:
-#         print(number, task["title"],"— Не выполнено" )
-#     else:
-#         print(number, task["title"],"— Выполнено" )
-
 def show_menu():
+    print("-----------------------")
     print("1. Посмотреть задачи")
     print("2. Добавить задачу")
     print("3. Завершить задачу")
     print("4. Удалить задачу")
     print("0. Выход")
-# show_menu()
+    print("-----------------------")
 
-def list_tasks():
+def list_tasks(tasks):
     print("Список задач")
     for number, task in enumerate(tasks, start=1) :
         if task["done"] == False:
@@ -52,14 +17,14 @@ def list_tasks():
         else:
             print(number, task["title"],"— Выполнено" )
 
-def add_task():
-    new_task = input("Какую задачу добавить? ").strip()
+def add_task(new_task, tasks):
     if new_task:
         tasks.append({"title": new_task, "done": False})
+        return True
     else:
-        print("Нужна задача!")
+        return False
 
-def save_tasks():
+def save_tasks(tasks):
     with open("data/tracker_tasks.json", "w", encoding="utf-8") as file:
         json.dump(tasks, file, ensure_ascii=False, indent=2)
 
@@ -73,54 +38,67 @@ def read_tasks():
         print("Ошибка! JSON повреждён.")
         raise SystemExit(1)
 
-def complete_task():
+def ask_task_number(question):
     try:
-        number_done = int(input("Что вы уже сделали? "))
-        index = number_done - 1
-        if 0 <= index < len(tasks):
-            tasks[index]["done"] = True
-        else:
-            print("Такой задачи нет")   
+        return int(input(question))
     except ValueError:
         print("Введите номер задачи!")
-        return 
+        return None
 
-def delete_task():
-    try:
-        number_delete = int(input("Что вы хотите удалить? "))
-        index_delete = number_delete - 1
-        if 0 <= index_delete < len(tasks):
-            tasks.pop(index_delete)
-        else:
-            print("Такой задачи нет")   
-    except ValueError:
-        print("Введите номер задачи!")
-        return 
+def complete_task(tasks, number_done):
+    if number_done is None:
+        return False
+    index = number_done - 1
+    if 0 <= index < len(tasks):
+        tasks[index]["done"] = True
+        return True
+    else:
+        print("Такой задачи нет")
+        return False    
 
-tasks = read_tasks()
+def delete_task(tasks, number_delete):
+    if number_delete is None:
+        return False
+    index_delete = number_delete - 1
+    if 0 <= index_delete < len(tasks):
+        tasks.pop(index_delete)
+        return True
+    else:
+        print("Такой задачи нет")
+        return False   
 
-while True:
-    show_menu()
-    try:
-        action = int(input("Какое действие совершить? "))
-    except ValueError:
-        print("Введите номер действия!")
-        continue
-    if action == 1:
-        list_tasks()
-    elif action == 2:
-        add_task()
-        save_tasks()
-        list_tasks()
-    elif action == 3:
-        complete_task()
-        save_tasks()
-        list_tasks()
-    elif action == 4:
-        delete_task()
-        save_tasks()
-        list_tasks()
-    elif action == 0:
-        print("До свидания!")
-        break
-
+def main():
+    tasks = read_tasks()
+    while True:
+        show_menu()
+        try:
+            action = int(input("Какое действие совершить? "))
+        except ValueError:
+            print("Введите номер действия!")
+            continue
+        if action == 1:
+            list_tasks(tasks)
+        elif action == 2:
+            added = add_task(input("Какую задачу добавить? ").strip(), tasks)
+            if added:
+                save_tasks(tasks)
+                list_tasks(tasks)
+            else:
+                print("Нужна задача!")
+        elif action == 3:
+            number_done = ask_task_number("Что вы уже сделали? ")
+            completed = complete_task(tasks, number_done)
+            if completed:
+                save_tasks(tasks)
+                list_tasks(tasks)
+        elif action == 4:
+            number_delete = ask_task_number("Что вы хотите удалить? ")
+            deleted = delete_task(tasks, number_delete)
+            if deleted:
+                save_tasks(tasks)
+                list_tasks(tasks)
+        elif action == 0:
+            print("До свидания!")
+            break
+if __name__ == "__main__":
+    main()
