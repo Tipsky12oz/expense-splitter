@@ -1,6 +1,6 @@
 import json
 
-def show_menu():
+def show_menu() -> None:
     print("-----------------------")
     print("1. Посмотреть задачи")
     print("2. Добавить задачу")
@@ -9,7 +9,7 @@ def show_menu():
     print("0. Выход")
     print("-----------------------")
 
-def list_tasks(tasks):
+def list_tasks(tasks: list[dict[str, str | bool]]) -> None:
     print("Список задач")
     for number, task in enumerate(tasks, start=1) :
         if task["done"] == False:
@@ -17,18 +17,18 @@ def list_tasks(tasks):
         else:
             print(number, task["title"],"— Выполнено" )
 
-def add_task(new_task, tasks):
+def add_task(new_task: str, tasks: list[dict[str, str | bool]]) -> bool:
     if new_task:
         tasks.append({"title": new_task, "done": False})
         return True
     else:
         return False
 
-def save_tasks(tasks):
+def save_tasks(tasks: list[dict[str, str | bool]]) -> None:
     with open("data/tracker_tasks.json", "w", encoding="utf-8") as file:
         json.dump(tasks, file, ensure_ascii=False, indent=2)
 
-def read_tasks():
+def read_tasks() -> list[dict[str, str | bool]]:
     try:
         with open("data/tracker_tasks.json", "r", encoding="utf-8") as file:
             return json.load(file)
@@ -38,14 +38,14 @@ def read_tasks():
         print("Ошибка! JSON повреждён.")
         raise SystemExit(1)
 
-def ask_task_number(question):
+def ask_task_number(question: str) -> int | None:
     try:
         return int(input(question))
     except ValueError:
         print("Введите номер задачи!")
         return None
 
-def complete_task(tasks, number_done):
+def complete_task(tasks: list[dict[str, str | bool]], number_done: int | None) -> bool:
     if number_done is None:
         return False
     index = number_done - 1
@@ -56,7 +56,7 @@ def complete_task(tasks, number_done):
         print("Такой задачи нет")
         return False    
 
-def delete_task(tasks, number_delete):
+def delete_task(tasks: list[dict[str, str | bool]], number_delete: int | None) -> bool:
     if number_delete is None:
         return False
     index_delete = number_delete - 1
@@ -67,7 +67,7 @@ def delete_task(tasks, number_delete):
         print("Такой задачи нет")
         return False   
 
-def main():
+def main() -> None:
     tasks = read_tasks()
     while True:
         show_menu()
