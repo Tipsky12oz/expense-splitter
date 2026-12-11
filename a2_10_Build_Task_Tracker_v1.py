@@ -1,5 +1,6 @@
 import json
 
+
 def show_menu() -> None:
     print("-----------------------")
     print("1. Посмотреть задачи")
@@ -9,13 +10,15 @@ def show_menu() -> None:
     print("0. Выход")
     print("-----------------------")
 
+
 def list_tasks(tasks: list[dict[str, str | bool]]) -> None:
     print("Список задач")
-    for number, task in enumerate(tasks, start=1) :
+    for number, task in enumerate(tasks, start=1):
         if task["done"] == False:
-            print(number, task["title"],"— Не выполнено" )
+            print(number, task["title"], "— Не выполнено")
         else:
-            print(number, task["title"],"— Выполнено" )
+            print(number, task["title"], "— Выполнено")
+
 
 def add_task(new_task: str, tasks: list[dict[str, str | bool]]) -> bool:
     if new_task:
@@ -24,9 +27,11 @@ def add_task(new_task: str, tasks: list[dict[str, str | bool]]) -> bool:
     else:
         return False
 
+
 def save_tasks(tasks: list[dict[str, str | bool]]) -> None:
     with open("data/tracker_tasks.json", "w", encoding="utf-8") as file:
         json.dump(tasks, file, ensure_ascii=False, indent=2)
+
 
 def read_tasks() -> list[dict[str, str | bool]]:
     try:
@@ -38,12 +43,14 @@ def read_tasks() -> list[dict[str, str | bool]]:
         print("Ошибка! JSON повреждён.")
         raise SystemExit(1)
 
+
 def ask_task_number(question: str) -> int | None:
     try:
         return int(input(question))
     except ValueError:
         print("Введите номер задачи!")
         return None
+
 
 def complete_task(tasks: list[dict[str, str | bool]], number_done: int | None) -> bool:
     if number_done is None:
@@ -54,7 +61,8 @@ def complete_task(tasks: list[dict[str, str | bool]], number_done: int | None) -
         return True
     else:
         print("Такой задачи нет")
-        return False    
+        return False
+
 
 def delete_task(tasks: list[dict[str, str | bool]], number_delete: int | None) -> bool:
     if number_delete is None:
@@ -65,7 +73,8 @@ def delete_task(tasks: list[dict[str, str | bool]], number_delete: int | None) -
         return True
     else:
         print("Такой задачи нет")
-        return False   
+        return False
+
 
 def main() -> None:
     tasks = read_tasks()
@@ -100,5 +109,7 @@ def main() -> None:
         elif action == 0:
             print("До свидания!")
             break
+
+
 if __name__ == "__main__":
     main()
