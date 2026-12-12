@@ -85,30 +85,25 @@ def main() -> None:
         except ValueError:
             print("Введите номер действия!")
             continue
+        changed = False
         if action == 1:
             list_tasks(tasks)
         elif action == 2:
-            added = add_task(input("Какую задачу добавить? ").strip(), tasks)
-            if added:
-                save_tasks(tasks)
-                list_tasks(tasks)
-            else:
+            changed = add_task(input("Какую задачу добавить? ").strip(), tasks)
+            if not changed:
                 print("Нужна задача!")
         elif action == 3:
             number_done = ask_task_number("Что вы уже сделали? ")
-            completed = complete_task(tasks, number_done)
-            if completed:
-                save_tasks(tasks)
-                list_tasks(tasks)
+            changed = complete_task(tasks, number_done)
         elif action == 4:
             number_delete = ask_task_number("Что вы хотите удалить? ")
-            deleted = delete_task(tasks, number_delete)
-            if deleted:
-                save_tasks(tasks)
-                list_tasks(tasks)
+            changed = delete_task(tasks, number_delete)
         elif action == 0:
             print("До свидания!")
             break
+        if changed:
+            save_tasks(tasks)
+            list_tasks(tasks)
 
 
 if __name__ == "__main__":
