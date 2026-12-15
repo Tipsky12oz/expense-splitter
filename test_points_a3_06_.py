@@ -1,3 +1,5 @@
+from a2_10_Build_Task_Tracker_v1 import delete_task
+
 def test_total_points():
     points = [2, 3, 4]
     total = 10
@@ -20,22 +22,6 @@ def test_add_points_with_zero():
 def test_add_points_with_negative():
     assert add_points(-5, 3) == -2
 
-tasks = [
-    {"title": "Learn Python", "done": False},
-    {"title": "Learn Greek", "done": True},
-]
-
-
-def delete_task(tasks: list[dict[str, str | bool]], number_delete: int | None) -> bool:
-    if number_delete is None:
-        return False
-    index_delete = number_delete - 1
-    if 0 <= index_delete < len(tasks):
-        tasks.pop(index_delete)
-        return True
-    else:
-        print("Такой задачи нет")
-        return False
 
 def test_delete_task():
     tasks = [
@@ -43,3 +29,36 @@ def test_delete_task():
     {"title": "Learn Greek", "done": True},
     ]
     assert delete_task(tasks, 1) is True
+
+def test_delete_task_invalid_number():
+    tasks = [
+    {"title": "Learn Python", "done": False},
+    {"title": "Learn Greek", "done": True},
+    ]
+    assert delete_task(tasks, 10) is False
+    assert len(tasks) == 2
+
+
+def test_delete_task_none():
+    tasks = [
+    {"title": "Learn Python", "done": False},
+    {"title": "Learn Greek", "done": True},
+    ]
+    assert delete_task(tasks, None) is False
+    assert len(tasks) == 2
+
+
+def test_delete_task_last():
+    tasks = [
+    {"title": "Learn Python", "done": False},
+    {"title": "Learn Greek", "done": True},
+    ]
+    assert delete_task(tasks, 2) is True
+    assert len(tasks) == 1
+    assert tasks[0]["title"] == "Learn Python"
+
+
+def test_delete_task_empty():
+    tasks = []
+    assert delete_task(tasks, 1) is False
+    assert len(tasks) == 0
