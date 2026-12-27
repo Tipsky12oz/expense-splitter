@@ -1,5 +1,6 @@
 import json
-
+import logging
+logging.basicConfig(level=logging.INFO)
 
 def show_menu() -> None:
     print("-----------------------")
@@ -31,6 +32,8 @@ def add_task(new_task: str, tasks: list[dict[str, str | bool]]) -> bool:
 def save_tasks(tasks: list[dict[str, str | bool]]) -> None:
     with open("data/tracker_tasks.json", "w", encoding="utf-8") as file:
         json.dump(tasks, file, ensure_ascii=False, indent=2)
+
+    logging.info("Задачи успешно сохранены")
 
 
 def read_tasks() -> list[dict[str, str | bool]]:
