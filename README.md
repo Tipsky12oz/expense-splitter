@@ -8,7 +8,7 @@ I am learning to turn product ideas into working prototypes, understand implemen
 
 ## Projects
 
-### 1. Task Tracker v1 — CLI + JSON persistence
+### 1. Task Tracker v2.0 — CLI + JSON persistence
 
 **[Source code](a2_10_Build_Task_Tracker_v1.py)** · [Project notes](TASK_TRACKER_README.md)
 
@@ -44,6 +44,26 @@ python a2_10_Build_Task_Tracker_v1.py
 
 # Expense Splitter
 python expense_splitter_v2.py
+```
+
+## Development setup and tests
+
+Install the development dependencies:
+
+```powershell
+uv sync --frozen
+```
+
+Run the automated tests:
+
+```powershell
+uv run --frozen pytest -q
+```
+
+Check code quality:
+
+```powershell
+uv run --frozen ruff check a2_10_Build_Task_Tracker_v1.py test_points_a3_06_.py
 ```
 
 Run commands from the repository root so relative paths to `data/` resolve correctly.

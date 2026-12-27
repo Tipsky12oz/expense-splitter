@@ -1,5 +1,7 @@
-from a2_10_Build_Task_Tracker_v1 import delete_task
 import pytest
+
+from a2_10_Build_Task_Tracker_v1 import delete_task
+
 
 def test_total_points():
     points = [2, 3, 4]
