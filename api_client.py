@@ -1,10 +1,20 @@
 import httpx
 
-response = httpx.get("https://jsonplaceholder.typicode.com/users/1")
-print(response.status_code)
-
-user = response.json()
-print(user["name"])
+try:
+    response = httpx.get(
+        "https://jsonplaceholder.typicode.com/users/1",
+        timeout=5.0,
+    )
+    response.raise_for_status()
+except httpx.TimeoutException:
+    print("Время ожидания истекло")
+except httpx.HTTPStatusError as error:
+    print("Шеф, всё пропало, там код", error.response.status_code)
+except httpx.RequestError:
+    print("Сетевая ошибка")
+else:
+    user = response.json()
+    print(user["name"])
 
 params = {"userId": 1, "id": 3}
 response = httpx.get(
