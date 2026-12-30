@@ -17,6 +17,7 @@ try:
         API_URL,
         timeout=5.0,
     )
+    response.raise_for_status()
 except httpx.TimeoutException:
     print("Время ожидания истекло")
 except httpx.HTTPStatusError as error:
@@ -26,14 +27,10 @@ except httpx.RequestError:
 else:
     users = response.json()
 
+    normalized_users = []
 
-normalized_users = []
+    for user in users:
+        normalized_users.append(normalize_user(user))
 
-for user in users:
-    normalized_users.append(normalize_user(user))
-
-with open("users.json", "w", encoding="utf-8") as file:
-    json.dump(normalized_users, file, ensure_ascii=False, indent=2)
-print(response.json())
-print(normalized_users)
-print(len(normalized_users))
+    with open("users.json", "w", encoding="utf-8") as file:
+        json.dump(normalized_users, file, ensure_ascii=False, indent=2)
