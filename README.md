@@ -79,3 +79,13 @@ Run commands from the repository root so relative paths to `data/` resolve corre
 My professional focus is **product management, CRM, and data-informed product decisions**. I study programming to become more technically independent: prototype ideas myself, ask better engineering questions, and make better-informed product decisions.
 
 You can follow the progress through the repository's commit history.
+
+## API Collector
+
+Fetches users from JSONPlaceholder, normalizes their data,
+and saves the result to `users.json`.
+
+### Run
+
+```powershell
+uv run python api_collector.py
